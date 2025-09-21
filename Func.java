@@ -1,5 +1,4 @@
 public class Func {
-
     public static long trim(long i, Arg arg) {
         return fillHighBits(i & arg.mask, arg);
     }
@@ -51,7 +50,8 @@ public class Func {
         var isPositive = i >= 0;
         var abs = Math.abs(i);
         var intg = abs >> arg.B;
-        var flt = Math.abs(Func.div((isPositive ? 1000 : -1000) * (abs & arg.maskB), (1L << (arg.B*2)), arg));
-        return (isPositive?"":"-")+ intg + "." + flt;
+        var flt = Math.abs(Func.div((isPositive ? 1000 : -1000) * (abs & arg.maskB), (1L << (arg.B * 2)), arg));
+        // %03d%n
+        return String.format("%s%d.%03d%n", isPositive ? "" : "-", intg, flt);
     }
 }

@@ -1,4 +1,4 @@
-public class FixPoint {
+public class Main {
     /**
      *  <A.B> <округление> <число>
      *  <A.B> <округление> <операция> <число1> <число2>
