@@ -6,10 +6,6 @@ public class FixPoint {
     public static void main(String[] args) {
 
         var arg = Arg.Parse(String.join(" ", args));
-        System.out.println(Long.toHexString(arg.a) + " / " + Long.toBinaryString(arg.a) + " / " + Func.toString(Func.trim(arg.a, arg), arg));
-        System.out.println(arg.operation);
-        System.out.println(Long.toHexString(arg.b) + " / " + Long.toBinaryString(arg.b) + " / " + Func.toString(Func.trim(arg.b, arg), arg));
-        System.out.println("=");
         long result = switch (arg.operation) {
             case NONE -> arg.a;
             case SUM -> arg.a + arg.b;
@@ -23,7 +19,6 @@ public class FixPoint {
                 yield Func.div(arg.a, arg.b, arg);
             }
         };
-        System.out.println(Long.toHexString(result) + " / " + Long.toBinaryString(result) + " / " + Func.toString(Func.trim(result, arg), arg));
         System.out.println(Func.toString(Func.trim(result, arg), arg));
     }
 }
