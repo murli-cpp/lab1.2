@@ -1,9 +1,6 @@
 import java.util.Scanner;
 
 public class Arg {
-    /**
-     * Первое число
-     */
     public long a;
     public long b;
     public long A;
@@ -14,7 +11,6 @@ public class Arg {
     public long singMask;
     public Operation operation = Operation.NONE;
     public Rounding rounding;
-
 
     public static Arg Parse(String in) {
         Scanner scanner = new Scanner(in);

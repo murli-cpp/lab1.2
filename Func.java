@@ -25,7 +25,6 @@ public class Func {
         }
         var isPositive = intg > 0;
         return switch (arg.rounding) {
-
             case TOWARD_ZERO -> intg;
             case TOWARD_POS_INFINITY -> isPositive ? intg + 1 : intg;
             case TOWARD_NEG_INFINITY -> isPositive ? intg : intg - 1;
@@ -44,14 +43,11 @@ public class Func {
             }
         };
     }
-
-
     public static String toString(long i, Arg arg) {
         var isPositive = i >= 0;
         var abs = Math.abs(i);
         var intg = abs >> arg.B;
         var flt = Math.abs(Func.div((isPositive ? 1000 : -1000) * (abs & arg.maskB), (1L << (arg.B * 2)), arg));
-        // %03d%n
         return String.format("%s%d.%03d%n", isPositive ? "" : "-", intg, flt);
     }
 }

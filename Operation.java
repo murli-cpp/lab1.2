@@ -19,5 +19,4 @@ public enum Operation {
         }
         throw new IllegalArgumentException("No enum constant with custom key: " + key);
     }
-
 }

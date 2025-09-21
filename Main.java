@@ -1,10 +1,5 @@
 public class Main {
-    /**
-     *  <A.B> <округление> <число>
-     *  <A.B> <округление> <операция> <число1> <число2>
-     */
     public static void main(String[] args) {
-
         var arg = Arg.Parse(String.join(" ", args));
         long result = switch (arg.operation) {
             case NONE -> arg.a;
