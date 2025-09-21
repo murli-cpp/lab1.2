@@ -1,0 +1,6 @@
+public enum Rounding {
+    TOWARD_ZERO,
+    TOWARD_NEAREST_EVEN,
+    TOWARD_POS_INFINITY,
+    TOWARD_NEG_INFINITY
+}
