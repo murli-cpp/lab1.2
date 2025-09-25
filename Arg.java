@@ -25,11 +25,11 @@ public class Arg {
         arg.rounding = Rounding.values()[scanner.nextInt()];
         String unknown = scanner.next().toLowerCase();
         if (unknown.startsWith("0x")) {
-            arg.a = Func.fillHighBits(Func.trim(Integer.parseInt(unknown.substring(2), 16), arg), arg);
+            arg.a = Func.fillHighBits(Func.trim(Long.parseLong(unknown.substring(2), 16), arg), arg);
         } else {
             arg.operation = Operation.fromString(unknown);
-            arg.a = Func.fillHighBits(Func.trim(Integer.parseInt(scanner.next().substring(2), 16), arg), arg);
-            arg.b = Func.fillHighBits(Func.trim(Integer.parseInt(scanner.next().substring(2), 16), arg), arg);
+            arg.a = Func.fillHighBits(Func.trim(Long.parseLong(scanner.next().substring(2), 16), arg), arg);
+            arg.b = Func.fillHighBits(Func.trim(Long.parseLong(scanner.next().substring(2), 16), arg), arg);
 
         }
         return arg;

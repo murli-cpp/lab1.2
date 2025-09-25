@@ -23,7 +23,7 @@ public class Func {
         if (rem == 0) {
             return intg;
         }
-        var isPositive = intg > 0;
+        var isPositive = intg == 0 ? a > 0 && b > 0 || a < 0 && b < 0 : intg > 0;
         return switch (arg.rounding) {
             case TOWARD_ZERO -> intg;
             case TOWARD_POS_INFINITY -> isPositive ? intg + 1 : intg;
@@ -47,7 +47,7 @@ public class Func {
         var isPositive = i >= 0;
         var abs = Math.abs(i);
         var intg = abs >> arg.B;
-        var flt = Math.abs(Func.div((isPositive ? 1000 : -1000) * (abs & arg.maskB), (1L << (arg.B * 2)), arg));
+        var flt = Math.abs(Func.divInternal((isPositive ? 1000 : -1000) * (abs & arg.maskB), (1L << (arg.B)), arg));
         return String.format("%s%d.%03d%n", isPositive ? "" : "-", intg, flt);
     }
 }
